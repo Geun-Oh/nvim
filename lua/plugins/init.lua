@@ -1,5 +1,12 @@
 return {
   {
+    "leonardcser/cursortab.nvim",
+    event = "InsertEnter",
+    build = "cd server && go build",
+    opts = require "configs.cursortab",
+  },
+
+  {
     "stevearc/conform.nvim",
     -- event = 'BufWritePre', -- uncomment for format on save
     opts = require "configs.conform",
