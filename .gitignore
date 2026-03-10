@@ -1,3 +1,6 @@
 .omx
 .agent
 AGENTS.md
+.omc/
+_write_ahead_log.md
+theme.json
