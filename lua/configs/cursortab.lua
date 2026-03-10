@@ -7,4 +7,12 @@ return {
     model = sweep_model,
     url = sweep_url,
   },
+  behavior = {
+    cursor_prediction = {
+      enabled = true,
+      auto_advance = false,
+    },
+    complete_in_insert = false,
+    complete_in_normal = true,
+  },
 }
