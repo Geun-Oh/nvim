@@ -8,129 +8,138 @@ return {
 
   {
     "stevearc/conform.nvim",
-    -- event = 'BufWritePre', -- uncomment for format on save
     opts = require "configs.conform",
   },
 
-  -- These are some examples, uncomment them if you want to see them work!
   {
     "neovim/nvim-lspconfig",
     config = function()
       require "configs.lspconfig"
     end,
+  },
+
+  {
+    "nvimtools/none-ls.nvim",
+    opts = function(_, opts)
+      local nls = require "null-ls"
+      opts.sources = vim.list_extend(opts.sources or {}, {
+        nls.builtins.code_actions.gomodifytags,
+        nls.builtins.code_actions.impl,
+      })
+      return opts
+    end,
+  },
+
+  {
+    "williamboman/mason.nvim",
     opts = {
-      inlay_hints = {
-				enabled = false,
-			},
-			diagnostics = { virtual_text = { prefix = "icons" } },
-			capabilities = {
-				textDocument = {
-					foldingRange = {
-						dynamicRegistration = false,
-						lineFoldingOnly = true,
-					},
-					completion = {
-						completionItem = {
-							snippetSupport = true,
-						},
-					},
-				},
-			},
-			showMessage = {
-				messageActionItem = {
-					additionalPropertiesSupport = true,
-				},
-			},
-			flags = {
-				debounce_text_changes = 150,
-			},
-      servers = {
-        rust_analyzer = {
-					settings = {
-						["rust-analyzer"] = {
-							procMacro = { enable = true },
-							cargo = { allFeatures = true },
-							checkOnSave = {
-								command = "clippy",
-								extraArgs = { "--no-deps" },
-							},
-						},
-					},
-				},
-        gopls = {
-					settings = {
-						gopls = {
-							gofumpt = true,
-							codelenses = {
-								gc_details = false,
-								generate = true,
-								regenerate_cgo = true,
-								run_govulncheck = true,
-								test = true,
-								tidy = true,
-								upgrade_dependency = true,
-								vendor = true,
-							},
-							hints = {
-								assignVariableTypes = true,
-								compositeLiteralFields = true,
-								compositeLiteralTypes = true,
-								constantValues = true,
-								functionTypeParameters = true,
-								parameterNames = true,
-								rangeVariableTypes = true,
-							},
-							analyses = {
-								fieldalignment = true,
-								nilness = true,
-								unusedparams = true,
-								unusedwrite = true,
-								useany = true,
-							},
-							usePlaceholders = true,
-							completeUnimported = true,
-							staticcheck = true,
-							directoryFilters = { "-.git", "-.vscode", "-.idea", "-.vscode-test", "-node_modules", "-.nvim" },
-							semanticTokens = true,
-						},
-					},
-				}
+      ensure_installed = {
+        "bash-language-server",
+        "gopls",
+        "jdtls",
+        "json-lsp",
+        "lua-language-server",
+        "marksman",
+        "prettierd",
+        "rust-analyzer",
+        "shfmt",
+        "stylua",
+        "taplo",
+        "typescript-language-server",
+        "yaml-language-server",
+        "zls",
       },
     },
   },
 
   {
-		'nvimtools/none-ls.nvim', -- none-ls is an active community fork of null-ls
-		opts = function(_, opts)
-			local nls = require('null-ls')
-			opts.sources = vim.list_extend(opts.sources or {}, {
-				nls.builtins.code_actions.gomodifytags,
-				nls.builtins.code_actions.impl,
-			})
-			return opts
-		end,
-	},
+    "nvim-telescope/telescope.nvim",
+    opts = require "configs.telescope",
+  },
 
   {
-    "williamboman/mason.nvim",
+    "nvim-tree/nvim-web-devicons",
+    lazy = false,
     opts = {
-        ensure_installed = {
-          "zls",
-          "rust_analyzer",
-          "gopls",
-          "ts_ls",
-          "jdtls",
-      }, -- Overwrite the default list to prevent installing binaries already installed by home-manager
+      default = true,
+      color_icons = true,
+      strict = true,
+      override_by_extension = {
+        go = { icon = "", color = "#519aba", name = "Go" },
+        rs = { icon = "", color = "#dea584", name = "Rust" },
+        lua = { icon = "", color = "#51a0cf", name = "Lua" },
+        py = { icon = "", color = "#ffbc03", name = "Python" },
+        js = { icon = "", color = "#cbcb41", name = "Js" },
+        ts = { icon = "", color = "#519aba", name = "Ts" },
+        jsx = { icon = "", color = "#20c2e3", name = "Jsx" },
+        tsx = { icon = "", color = "#1354bf", name = "Tsx" },
+        java = { icon = "", color = "#cc3e44", name = "Java" },
+        c = { icon = "", color = "#599eff", name = "C" },
+        cpp = { icon = "", color = "#519aba", name = "Cpp" },
+        h = { icon = "", color = "#a074c4", name = "Header" },
+        md = { icon = "", color = "#519aba", name = "Markdown" },
+        json = { icon = "", color = "#cbcb41", name = "Json" },
+        yaml = { icon = "", color = "#6d8086", name = "Yaml" },
+        yml = { icon = "", color = "#6d8086", name = "Yaml" },
+        toml = { icon = "", color = "#6d8086", name = "Toml" },
+        sh = { icon = "", color = "#4d5a5e", name = "Shell" },
+        zig = { icon = "", color = "#f69a1b", name = "Zig" },
+        zon = { icon = "", color = "#f69a1b", name = "ZigObjectNotation" },
+      },
     },
   },
 
-  -- {
-  -- 	"nvim-treesitter/nvim-treesitter",
-  -- 	opts = {
-  -- 		ensure_installed = {
-  -- 			"vim", "lua", "vimdoc",
-  --      "html", "css"
-  -- 		},
-  -- 	},
-  -- },
+  {
+    "nvim-tree/nvim-tree.lua",
+    dependencies = {
+      "nvim-tree/nvim-web-devicons",
+    },
+    opts = require "configs.nvimtree",
+  },
+
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = require "configs.treesitter",
+  },
+
+  {
+    "hrsh7th/nvim-cmp",
+    opts = require "configs.cmp",
+  },
+
+  {
+    "lewis6991/gitsigns.nvim",
+    opts = require "configs.gitsigns",
+  },
+
+  {
+    "rcarriga/nvim-notify",
+    opts = require "configs.notify",
+  },
+
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "rcarriga/nvim-notify",
+    },
+    opts = require "configs.noice",
+  },
+
+  {
+    "folke/trouble.nvim",
+    cmd = "Trouble",
+    opts = require "configs.trouble",
+  },
+
+  {
+    "stevearc/aerial.nvim",
+    cmd = { "AerialToggle", "AerialOpen", "AerialClose", "AerialNavToggle" },
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "nvim-tree/nvim-web-devicons",
+    },
+    opts = require "configs.aerial",
+  },
 }
